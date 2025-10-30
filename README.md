@@ -46,6 +46,14 @@ Payload example:
   "timestamp": "2025-10-29T17:53:00Z"
 }
 
+
+ I used https://webhook.site/?form=MG0AV3#!/view/60a6a19a-e3e9-4a66-96d6-151fc5602c12/5de99cbf-bbbd-4496-b125-101ab1f92634/1
+ <img width="1738" height="782" alt="image" src="https://github.com/user-attachments/assets/8ea798eb-b2f0-4038-b678-f1c95bfc23a6" />
+
+
+
+
+ 
 ## Logging Overview
 
 - Uses ILogger for structured logging
