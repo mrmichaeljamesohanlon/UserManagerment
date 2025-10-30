@@ -1,0 +1,804 @@
+2025-10-29 16:21:17.042 +00:00 [ERR] An error occurred using the connection to database 'OakTires' on server 'localhost'.
+2025-10-29 16:21:17.131 +00:00 [ERR] An exception occurred while iterating over the results of a query for context type 'UserManagementApi.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: Shared Memory Provider, error: 0 - No process is on the other end of the pipe.)
+ ---> System.ComponentModel.Win32Exception (233): No process is on the other end of the pipe.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ReadSniError(TdsParserStateObject stateObj, UInt32 error)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ReadSniSyncOverAsync()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryReadNetworkPacket()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryPrepareBuffer()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryReadByte(Byte& value)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerConnection.OpenDbConnection(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternal(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.Open(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.InitializeReader(Enumerator enumerator)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.<>c.<MoveNext>b__21_0(DbContext _, Enumerator enumerator)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+ClientConnectionId:d0fd2d4f-257b-4fda-aed9-477545e42c21
+Error Number:233,State:0,Class:20
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.MoveNext()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: Shared Memory Provider, error: 0 - No process is on the other end of the pipe.)
+ ---> System.ComponentModel.Win32Exception (233): No process is on the other end of the pipe.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ReadSniError(TdsParserStateObject stateObj, UInt32 error)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ReadSniSyncOverAsync()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryReadNetworkPacket()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryPrepareBuffer()
+   at Microsoft.Data.SqlClient.TdsParserStateObject.TryReadByte(Byte& value)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerConnection.OpenDbConnection(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternal(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.Open(Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.InitializeReader(Enumerator enumerator)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.<>c.<MoveNext>b__21_0(DbContext _, Enumerator enumerator)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+ClientConnectionId:d0fd2d4f-257b-4fda-aed9-477545e42c21
+Error Number:233,State:0,Class:20
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.Enumerator.MoveNext()
+2025-10-29 16:40:14.847 +00:00 [INF] Executed DbCommand (37ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 16:40:29.058 +00:00 [INF] Executed DbCommand (35ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = DateTime2), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (Size = 4000), @p16='?' (DbType = Guid), @p17='?' (DbType = DateTime2), @p18='?' (Size = 4000), @p19='?' (Size = 4000), @p20='?' (DbType = DateTime2), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (Size = 4000), @p24='?' (DbType = Guid), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (Size = 4000), @p31='?' (Size = 4000), @p32='?' (DbType = Guid), @p33='?' (DbType = DateTime2), @p34='?' (Size = 4000), @p35='?' (Size = 4000), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (Size = 4000), @p39='?' (Size = 4000), @p40='?' (DbType = Guid), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (Size = 4000), @p44='?' (DbType = DateTime2), @p45='?' (Size = 4000), @p46='?' (Size = 4000), @p47='?' (Size = 4000), @p48='?' (DbType = Guid), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000), @p51='?' (Size = 4000), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (Size = 4000), @p55='?' (Size = 4000), @p56='?' (DbType = Guid), @p57='?' (DbType = DateTime2), @p58='?' (Size = 4000), @p59='?' (Size = 4000), @p60='?' (DbType = DateTime2), @p61='?' (Size = 4000), @p62='?' (Size = 4000), @p63='?' (Size = 4000), @p64='?' (DbType = Guid), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (Size = 4000), @p68='?' (DbType = DateTime2), @p69='?' (Size = 4000), @p70='?' (Size = 4000), @p71='?' (Size = 4000), @p72='?' (DbType = Guid), @p73='?' (DbType = DateTime2), @p74='?' (Size = 4000), @p75='?' (Size = 4000), @p76='?' (DbType = DateTime2), @p77='?' (Size = 4000), @p78='?' (Size = 4000), @p79='?' (Size = 4000), @p80='?' (DbType = Guid), @p81='?' (DbType = DateTime2), @p82='?' (Size = 4000), @p83='?' (Size = 4000), @p84='?' (DbType = DateTime2), @p85='?' (Size = 4000), @p86='?' (Size = 4000), @p87='?' (Size = 4000), @p88='?' (DbType = Guid), @p89='?' (DbType = DateTime2), @p90='?' (Size = 4000), @p91='?' (Size = 4000), @p92='?' (DbType = DateTime2), @p93='?' (Size = 4000), @p94='?' (Size = 4000), @p95='?' (Size = 4000), @p96='?' (DbType = Guid), @p97='?' (DbType = DateTime2), @p98='?' (Size = 4000), @p99='?' (Size = 4000), @p100='?' (DbType = DateTime2), @p101='?' (Size = 4000), @p102='?' (Size = 4000), @p103='?' (Size = 4000), @p104='?' (DbType = Guid), @p105='?' (DbType = DateTime2), @p106='?' (Size = 4000), @p107='?' (Size = 4000), @p108='?' (DbType = DateTime2), @p109='?' (Size = 4000), @p110='?' (Size = 4000), @p111='?' (Size = 4000), @p112='?' (DbType = Guid), @p113='?' (DbType = DateTime2), @p114='?' (Size = 4000), @p115='?' (Size = 4000), @p116='?' (DbType = DateTime2), @p117='?' (Size = 4000), @p118='?' (Size = 4000), @p119='?' (Size = 4000), @p120='?' (DbType = Guid), @p121='?' (DbType = DateTime2), @p122='?' (Size = 4000), @p123='?' (Size = 4000), @p124='?' (DbType = DateTime2), @p125='?' (Size = 4000), @p126='?' (Size = 4000), @p127='?' (Size = 4000), @p128='?' (DbType = Guid), @p129='?' (DbType = DateTime2), @p130='?' (Size = 4000), @p131='?' (Size = 4000), @p132='?' (DbType = DateTime2), @p133='?' (Size = 4000), @p134='?' (Size = 4000), @p135='?' (Size = 4000), @p136='?' (DbType = Guid), @p137='?' (DbType = DateTime2), @p138='?' (Size = 4000), @p139='?' (Size = 4000), @p140='?' (DbType = DateTime2), @p141='?' (Size = 4000), @p142='?' (Size = 4000), @p143='?' (Size = 4000), @p144='?' (DbType = Guid), @p145='?' (DbType = DateTime2), @p146='?' (Size = 4000), @p147='?' (Size = 4000), @p148='?' (DbType = DateTime2), @p149='?' (Size = 4000), @p150='?' (Size = 4000), @p151='?' (Size = 4000), @p152='?' (DbType = Guid), @p153='?' (DbType = DateTime2), @p154='?' (Size = 4000), @p155='?' (Size = 4000), @p156='?' (DbType = DateTime2), @p157='?' (Size = 4000), @p158='?' (Size = 4000), @p159='?' (Size = 4000), @p160='?' (DbType = Guid), @p161='?' (DbType = DateTime2), @p162='?' (Size = 4000), @p163='?' (Size = 4000), @p164='?' (DbType = DateTime2), @p165='?' (Size = 4000), @p166='?' (Size = 4000), @p167='?' (Size = 4000), @p168='?' (DbType = Guid), @p169='?' (DbType = DateTime2), @p170='?' (Size = 4000), @p171='?' (Size = 4000), @p172='?' (DbType = DateTime2), @p173='?' (Size = 4000), @p174='?' (Size = 4000), @p175='?' (Size = 4000), @p176='?' (DbType = Guid), @p177='?' (DbType = DateTime2), @p178='?' (Size = 4000), @p179='?' (Size = 4000), @p180='?' (DbType = DateTime2), @p181='?' (Size = 4000), @p182='?' (Size = 4000), @p183='?' (Size = 4000), @p184='?' (DbType = Guid), @p185='?' (DbType = DateTime2), @p186='?' (Size = 4000), @p187='?' (Size = 4000), @p188='?' (DbType = DateTime2), @p189='?' (Size = 4000), @p190='?' (Size = 4000), @p191='?' (Size = 4000), @p192='?' (DbType = Guid), @p193='?' (DbType = DateTime2), @p194='?' (Size = 4000), @p195='?' (Size = 4000), @p196='?' (DbType = DateTime2), @p197='?' (Size = 4000), @p198='?' (Size = 4000), @p199='?' (Size = 4000), @p200='?' (DbType = Guid), @p201='?' (DbType = DateTime2), @p202='?' (Size = 4000), @p203='?' (Size = 4000), @p204='?' (DbType = DateTime2), @p205='?' (Size = 4000), @p206='?' (Size = 4000), @p207='?' (Size = 4000), @p208='?' (DbType = Guid), @p209='?' (DbType = DateTime2), @p210='?' (Size = 4000), @p211='?' (Size = 4000), @p212='?' (DbType = DateTime2), @p213='?' (Size = 4000), @p214='?' (Size = 4000), @p215='?' (Size = 4000), @p216='?' (DbType = Guid), @p217='?' (DbType = DateTime2), @p218='?' (Size = 4000), @p219='?' (Size = 4000), @p220='?' (DbType = DateTime2), @p221='?' (Size = 4000), @p222='?' (Size = 4000), @p223='?' (Size = 4000), @p224='?' (DbType = Guid), @p225='?' (DbType = DateTime2), @p226='?' (Size = 4000), @p227='?' (Size = 4000), @p228='?' (DbType = DateTime2), @p229='?' (Size = 4000), @p230='?' (Size = 4000), @p231='?' (Size = 4000), @p232='?' (DbType = Guid), @p233='?' (DbType = DateTime2), @p234='?' (Size = 4000), @p235='?' (Size = 4000), @p236='?' (DbType = DateTime2), @p237='?' (Size = 4000), @p238='?' (Size = 4000), @p239='?' (Size = 4000), @p240='?' (DbType = Guid), @p241='?' (DbType = DateTime2), @p242='?' (Size = 4000), @p243='?' (Size = 4000), @p244='?' (DbType = DateTime2), @p245='?' (Size = 4000), @p246='?' (Size = 4000), @p247='?' (Size = 4000), @p248='?' (DbType = Guid), @p249='?' (DbType = DateTime2), @p250='?' (Size = 4000), @p251='?' (Size = 4000), @p252='?' (DbType = DateTime2), @p253='?' (Size = 4000), @p254='?' (Size = 4000), @p255='?' (Size = 4000), @p256='?' (DbType = Guid), @p257='?' (DbType = DateTime2), @p258='?' (Size = 4000), @p259='?' (Size = 4000), @p260='?' (DbType = DateTime2), @p261='?' (Size = 4000), @p262='?' (Size = 4000), @p263='?' (Size = 4000), @p264='?' (DbType = Guid), @p265='?' (DbType = DateTime2), @p266='?' (Size = 4000), @p267='?' (Size = 4000), @p268='?' (DbType = DateTime2), @p269='?' (Size = 4000), @p270='?' (Size = 4000), @p271='?' (Size = 4000), @p272='?' (DbType = Guid), @p273='?' (DbType = DateTime2), @p274='?' (Size = 4000), @p275='?' (Size = 4000), @p276='?' (DbType = DateTime2), @p277='?' (Size = 4000), @p278='?' (Size = 4000), @p279='?' (Size = 4000), @p280='?' (DbType = Guid), @p281='?' (DbType = DateTime2), @p282='?' (Size = 4000), @p283='?' (Size = 4000), @p284='?' (DbType = DateTime2), @p285='?' (Size = 4000), @p286='?' (Size = 4000), @p287='?' (Size = 4000), @p288='?' (DbType = Guid), @p289='?' (DbType = DateTime2), @p290='?' (Size = 4000), @p291='?' (Size = 4000), @p292='?' (DbType = DateTime2), @p293='?' (Size = 4000), @p294='?' (Size = 4000), @p295='?' (Size = 4000), @p296='?' (DbType = Guid), @p297='?' (DbType = DateTime2), @p298='?' (Size = 4000), @p299='?' (Size = 4000), @p300='?' (DbType = DateTime2), @p301='?' (Size = 4000), @p302='?' (Size = 4000), @p303='?' (Size = 4000), @p304='?' (DbType = Guid), @p305='?' (DbType = DateTime2), @p306='?' (Size = 4000), @p307='?' (Size = 4000), @p308='?' (DbType = DateTime2), @p309='?' (Size = 4000), @p310='?' (Size = 4000), @p311='?' (Size = 4000), @p312='?' (DbType = Guid), @p313='?' (DbType = DateTime2), @p314='?' (Size = 4000), @p315='?' (Size = 4000), @p316='?' (DbType = DateTime2), @p317='?' (Size = 4000), @p318='?' (Size = 4000), @p319='?' (Size = 4000), @p320='?' (DbType = Guid), @p321='?' (DbType = DateTime2), @p322='?' (Size = 4000), @p323='?' (Size = 4000), @p324='?' (DbType = DateTime2), @p325='?' (Size = 4000), @p326='?' (Size = 4000), @p327='?' (Size = 4000), @p328='?' (DbType = Guid), @p329='?' (DbType = DateTime2), @p330='?' (Size = 4000), @p331='?' (Size = 4000), @p332='?' (DbType = DateTime2), @p333='?' (Size = 4000), @p334='?' (Size = 4000), @p335='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastLoginAt], [LastName], [Password], [Username])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7),
+(@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15),
+(@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23),
+(@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31),
+(@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39),
+(@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47),
+(@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55),
+(@p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63),
+(@p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71),
+(@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79),
+(@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87),
+(@p88, @p89, @p90, @p91, @p92, @p93, @p94, @p95),
+(@p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103),
+(@p104, @p105, @p106, @p107, @p108, @p109, @p110, @p111),
+(@p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119),
+(@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127),
+(@p128, @p129, @p130, @p131, @p132, @p133, @p134, @p135),
+(@p136, @p137, @p138, @p139, @p140, @p141, @p142, @p143),
+(@p144, @p145, @p146, @p147, @p148, @p149, @p150, @p151),
+(@p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159),
+(@p160, @p161, @p162, @p163, @p164, @p165, @p166, @p167),
+(@p168, @p169, @p170, @p171, @p172, @p173, @p174, @p175),
+(@p176, @p177, @p178, @p179, @p180, @p181, @p182, @p183),
+(@p184, @p185, @p186, @p187, @p188, @p189, @p190, @p191),
+(@p192, @p193, @p194, @p195, @p196, @p197, @p198, @p199),
+(@p200, @p201, @p202, @p203, @p204, @p205, @p206, @p207),
+(@p208, @p209, @p210, @p211, @p212, @p213, @p214, @p215),
+(@p216, @p217, @p218, @p219, @p220, @p221, @p222, @p223),
+(@p224, @p225, @p226, @p227, @p228, @p229, @p230, @p231),
+(@p232, @p233, @p234, @p235, @p236, @p237, @p238, @p239),
+(@p240, @p241, @p242, @p243, @p244, @p245, @p246, @p247),
+(@p248, @p249, @p250, @p251, @p252, @p253, @p254, @p255),
+(@p256, @p257, @p258, @p259, @p260, @p261, @p262, @p263),
+(@p264, @p265, @p266, @p267, @p268, @p269, @p270, @p271),
+(@p272, @p273, @p274, @p275, @p276, @p277, @p278, @p279),
+(@p280, @p281, @p282, @p283, @p284, @p285, @p286, @p287),
+(@p288, @p289, @p290, @p291, @p292, @p293, @p294, @p295),
+(@p296, @p297, @p298, @p299, @p300, @p301, @p302, @p303),
+(@p304, @p305, @p306, @p307, @p308, @p309, @p310, @p311),
+(@p312, @p313, @p314, @p315, @p316, @p317, @p318, @p319),
+(@p320, @p321, @p322, @p323, @p324, @p325, @p326, @p327),
+(@p328, @p329, @p330, @p331, @p332, @p333, @p334, @p335);
+2025-10-29 16:40:29.076 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = DateTime2), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (Size = 4000), @p16='?' (DbType = Guid), @p17='?' (DbType = DateTime2), @p18='?' (Size = 4000), @p19='?' (Size = 4000), @p20='?' (DbType = DateTime2), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (Size = 4000), @p24='?' (DbType = Guid), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (Size = 4000), @p31='?' (Size = 4000), @p32='?' (DbType = Guid), @p33='?' (DbType = DateTime2), @p34='?' (Size = 4000), @p35='?' (Size = 4000), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (Size = 4000), @p39='?' (Size = 4000), @p40='?' (DbType = Guid), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (Size = 4000), @p44='?' (DbType = DateTime2), @p45='?' (Size = 4000), @p46='?' (Size = 4000), @p47='?' (Size = 4000), @p48='?' (DbType = Guid), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000), @p51='?' (Size = 4000), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (Size = 4000), @p55='?' (Size = 4000), @p56='?' (DbType = Guid), @p57='?' (DbType = DateTime2), @p58='?' (Size = 4000), @p59='?' (Size = 4000), @p60='?' (DbType = DateTime2), @p61='?' (Size = 4000), @p62='?' (Size = 4000), @p63='?' (Size = 4000), @p64='?' (DbType = Guid), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (Size = 4000), @p68='?' (DbType = DateTime2), @p69='?' (Size = 4000), @p70='?' (Size = 4000), @p71='?' (Size = 4000), @p72='?' (DbType = Guid), @p73='?' (DbType = DateTime2), @p74='?' (Size = 4000), @p75='?' (Size = 4000), @p76='?' (DbType = DateTime2), @p77='?' (Size = 4000), @p78='?' (Size = 4000), @p79='?' (Size = 4000), @p80='?' (DbType = Guid), @p81='?' (DbType = DateTime2), @p82='?' (Size = 4000), @p83='?' (Size = 4000), @p84='?' (DbType = DateTime2), @p85='?' (Size = 4000), @p86='?' (Size = 4000), @p87='?' (Size = 4000), @p88='?' (DbType = Guid), @p89='?' (DbType = DateTime2), @p90='?' (Size = 4000), @p91='?' (Size = 4000), @p92='?' (DbType = DateTime2), @p93='?' (Size = 4000), @p94='?' (Size = 4000), @p95='?' (Size = 4000), @p96='?' (DbType = Guid), @p97='?' (DbType = DateTime2), @p98='?' (Size = 4000), @p99='?' (Size = 4000), @p100='?' (DbType = DateTime2), @p101='?' (Size = 4000), @p102='?' (Size = 4000), @p103='?' (Size = 4000), @p104='?' (DbType = Guid), @p105='?' (DbType = DateTime2), @p106='?' (Size = 4000), @p107='?' (Size = 4000), @p108='?' (DbType = DateTime2), @p109='?' (Size = 4000), @p110='?' (Size = 4000), @p111='?' (Size = 4000), @p112='?' (DbType = Guid), @p113='?' (DbType = DateTime2), @p114='?' (Size = 4000), @p115='?' (Size = 4000), @p116='?' (DbType = DateTime2), @p117='?' (Size = 4000), @p118='?' (Size = 4000), @p119='?' (Size = 4000), @p120='?' (DbType = Guid), @p121='?' (DbType = DateTime2), @p122='?' (Size = 4000), @p123='?' (Size = 4000), @p124='?' (DbType = DateTime2), @p125='?' (Size = 4000), @p126='?' (Size = 4000), @p127='?' (Size = 4000), @p128='?' (DbType = Guid), @p129='?' (DbType = DateTime2), @p130='?' (Size = 4000), @p131='?' (Size = 4000), @p132='?' (DbType = DateTime2), @p133='?' (Size = 4000), @p134='?' (Size = 4000), @p135='?' (Size = 4000), @p136='?' (DbType = Guid), @p137='?' (DbType = DateTime2), @p138='?' (Size = 4000), @p139='?' (Size = 4000), @p140='?' (DbType = DateTime2), @p141='?' (Size = 4000), @p142='?' (Size = 4000), @p143='?' (Size = 4000), @p144='?' (DbType = Guid), @p145='?' (DbType = DateTime2), @p146='?' (Size = 4000), @p147='?' (Size = 4000), @p148='?' (DbType = DateTime2), @p149='?' (Size = 4000), @p150='?' (Size = 4000), @p151='?' (Size = 4000), @p152='?' (DbType = Guid), @p153='?' (DbType = DateTime2), @p154='?' (Size = 4000), @p155='?' (Size = 4000), @p156='?' (DbType = DateTime2), @p157='?' (Size = 4000), @p158='?' (Size = 4000), @p159='?' (Size = 4000), @p160='?' (DbType = Guid), @p161='?' (DbType = DateTime2), @p162='?' (Size = 4000), @p163='?' (Size = 4000), @p164='?' (DbType = DateTime2), @p165='?' (Size = 4000), @p166='?' (Size = 4000), @p167='?' (Size = 4000), @p168='?' (DbType = Guid), @p169='?' (DbType = DateTime2), @p170='?' (Size = 4000), @p171='?' (Size = 4000), @p172='?' (DbType = DateTime2), @p173='?' (Size = 4000), @p174='?' (Size = 4000), @p175='?' (Size = 4000), @p176='?' (DbType = Guid), @p177='?' (DbType = DateTime2), @p178='?' (Size = 4000), @p179='?' (Size = 4000), @p180='?' (DbType = DateTime2), @p181='?' (Size = 4000), @p182='?' (Size = 4000), @p183='?' (Size = 4000), @p184='?' (DbType = Guid), @p185='?' (DbType = DateTime2), @p186='?' (Size = 4000), @p187='?' (Size = 4000), @p188='?' (DbType = DateTime2), @p189='?' (Size = 4000), @p190='?' (Size = 4000), @p191='?' (Size = 4000), @p192='?' (DbType = Guid), @p193='?' (DbType = DateTime2), @p194='?' (Size = 4000), @p195='?' (Size = 4000), @p196='?' (DbType = DateTime2), @p197='?' (Size = 4000), @p198='?' (Size = 4000), @p199='?' (Size = 4000), @p200='?' (DbType = Guid), @p201='?' (DbType = DateTime2), @p202='?' (Size = 4000), @p203='?' (Size = 4000), @p204='?' (DbType = DateTime2), @p205='?' (Size = 4000), @p206='?' (Size = 4000), @p207='?' (Size = 4000), @p208='?' (DbType = Guid), @p209='?' (DbType = DateTime2), @p210='?' (Size = 4000), @p211='?' (Size = 4000), @p212='?' (DbType = DateTime2), @p213='?' (Size = 4000), @p214='?' (Size = 4000), @p215='?' (Size = 4000), @p216='?' (DbType = Guid), @p217='?' (DbType = DateTime2), @p218='?' (Size = 4000), @p219='?' (Size = 4000), @p220='?' (DbType = DateTime2), @p221='?' (Size = 4000), @p222='?' (Size = 4000), @p223='?' (Size = 4000), @p224='?' (DbType = Guid), @p225='?' (DbType = DateTime2), @p226='?' (Size = 4000), @p227='?' (Size = 4000), @p228='?' (DbType = DateTime2), @p229='?' (Size = 4000), @p230='?' (Size = 4000), @p231='?' (Size = 4000), @p232='?' (DbType = Guid), @p233='?' (DbType = DateTime2), @p234='?' (Size = 4000), @p235='?' (Size = 4000), @p236='?' (DbType = DateTime2), @p237='?' (Size = 4000), @p238='?' (Size = 4000), @p239='?' (Size = 4000), @p240='?' (DbType = Guid), @p241='?' (DbType = DateTime2), @p242='?' (Size = 4000), @p243='?' (Size = 4000), @p244='?' (DbType = DateTime2), @p245='?' (Size = 4000), @p246='?' (Size = 4000), @p247='?' (Size = 4000), @p248='?' (DbType = Guid), @p249='?' (DbType = DateTime2), @p250='?' (Size = 4000), @p251='?' (Size = 4000), @p252='?' (DbType = DateTime2), @p253='?' (Size = 4000), @p254='?' (Size = 4000), @p255='?' (Size = 4000), @p256='?' (DbType = Guid), @p257='?' (DbType = DateTime2), @p258='?' (Size = 4000), @p259='?' (Size = 4000), @p260='?' (DbType = DateTime2), @p261='?' (Size = 4000), @p262='?' (Size = 4000), @p263='?' (Size = 4000), @p264='?' (DbType = Guid), @p265='?' (DbType = DateTime2), @p266='?' (Size = 4000), @p267='?' (Size = 4000), @p268='?' (DbType = DateTime2), @p269='?' (Size = 4000), @p270='?' (Size = 4000), @p271='?' (Size = 4000), @p272='?' (DbType = Guid), @p273='?' (DbType = DateTime2), @p274='?' (Size = 4000), @p275='?' (Size = 4000), @p276='?' (DbType = DateTime2), @p277='?' (Size = 4000), @p278='?' (Size = 4000), @p279='?' (Size = 4000), @p280='?' (DbType = Guid), @p281='?' (DbType = DateTime2), @p282='?' (Size = 4000), @p283='?' (Size = 4000), @p284='?' (DbType = DateTime2), @p285='?' (Size = 4000), @p286='?' (Size = 4000), @p287='?' (Size = 4000), @p288='?' (DbType = Guid), @p289='?' (DbType = DateTime2), @p290='?' (Size = 4000), @p291='?' (Size = 4000), @p292='?' (DbType = DateTime2), @p293='?' (Size = 4000), @p294='?' (Size = 4000), @p295='?' (Size = 4000), @p296='?' (DbType = Guid), @p297='?' (DbType = DateTime2), @p298='?' (Size = 4000), @p299='?' (Size = 4000), @p300='?' (DbType = DateTime2), @p301='?' (Size = 4000), @p302='?' (Size = 4000), @p303='?' (Size = 4000), @p304='?' (DbType = Guid), @p305='?' (DbType = DateTime2), @p306='?' (Size = 4000), @p307='?' (Size = 4000), @p308='?' (DbType = DateTime2), @p309='?' (Size = 4000), @p310='?' (Size = 4000), @p311='?' (Size = 4000), @p312='?' (DbType = Guid), @p313='?' (DbType = DateTime2), @p314='?' (Size = 4000), @p315='?' (Size = 4000), @p316='?' (DbType = DateTime2), @p317='?' (Size = 4000), @p318='?' (Size = 4000), @p319='?' (Size = 4000), @p320='?' (DbType = Guid), @p321='?' (DbType = DateTime2), @p322='?' (Size = 4000), @p323='?' (Size = 4000), @p324='?' (DbType = DateTime2), @p325='?' (Size = 4000), @p326='?' (Size = 4000), @p327='?' (Size = 4000), @p328='?' (DbType = Guid), @p329='?' (DbType = DateTime2), @p330='?' (Size = 4000), @p331='?' (Size = 4000), @p332='?' (DbType = DateTime2), @p333='?' (Size = 4000), @p334='?' (Size = 4000), @p335='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastLoginAt], [LastName], [Password], [Username])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7),
+(@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15),
+(@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23),
+(@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31),
+(@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39),
+(@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47),
+(@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55),
+(@p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63),
+(@p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71),
+(@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79),
+(@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87),
+(@p88, @p89, @p90, @p91, @p92, @p93, @p94, @p95),
+(@p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103),
+(@p104, @p105, @p106, @p107, @p108, @p109, @p110, @p111),
+(@p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119),
+(@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127),
+(@p128, @p129, @p130, @p131, @p132, @p133, @p134, @p135),
+(@p136, @p137, @p138, @p139, @p140, @p141, @p142, @p143),
+(@p144, @p145, @p146, @p147, @p148, @p149, @p150, @p151),
+(@p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159),
+(@p160, @p161, @p162, @p163, @p164, @p165, @p166, @p167),
+(@p168, @p169, @p170, @p171, @p172, @p173, @p174, @p175),
+(@p176, @p177, @p178, @p179, @p180, @p181, @p182, @p183),
+(@p184, @p185, @p186, @p187, @p188, @p189, @p190, @p191),
+(@p192, @p193, @p194, @p195, @p196, @p197, @p198, @p199),
+(@p200, @p201, @p202, @p203, @p204, @p205, @p206, @p207),
+(@p208, @p209, @p210, @p211, @p212, @p213, @p214, @p215),
+(@p216, @p217, @p218, @p219, @p220, @p221, @p222, @p223),
+(@p224, @p225, @p226, @p227, @p228, @p229, @p230, @p231),
+(@p232, @p233, @p234, @p235, @p236, @p237, @p238, @p239),
+(@p240, @p241, @p242, @p243, @p244, @p245, @p246, @p247),
+(@p248, @p249, @p250, @p251, @p252, @p253, @p254, @p255),
+(@p256, @p257, @p258, @p259, @p260, @p261, @p262, @p263),
+(@p264, @p265, @p266, @p267, @p268, @p269, @p270, @p271),
+(@p272, @p273, @p274, @p275, @p276, @p277, @p278, @p279),
+(@p280, @p281, @p282, @p283, @p284, @p285, @p286, @p287),
+(@p288, @p289, @p290, @p291, @p292, @p293, @p294, @p295),
+(@p296, @p297, @p298, @p299, @p300, @p301, @p302, @p303),
+(@p304, @p305, @p306, @p307, @p308, @p309, @p310, @p311),
+(@p312, @p313, @p314, @p315, @p316, @p317, @p318, @p319),
+(@p320, @p321, @p322, @p323, @p324, @p325, @p326, @p327),
+(@p328, @p329, @p330, @p331, @p332, @p333, @p334, @p335);
+2025-10-29 16:40:29.095 +00:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = DateTime2), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (Size = 4000), @p16='?' (DbType = Guid), @p17='?' (DbType = DateTime2), @p18='?' (Size = 4000), @p19='?' (Size = 4000), @p20='?' (DbType = DateTime2), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (Size = 4000), @p24='?' (DbType = Guid), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (Size = 4000), @p31='?' (Size = 4000), @p32='?' (DbType = Guid), @p33='?' (DbType = DateTime2), @p34='?' (Size = 4000), @p35='?' (Size = 4000), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (Size = 4000), @p39='?' (Size = 4000), @p40='?' (DbType = Guid), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (Size = 4000), @p44='?' (DbType = DateTime2), @p45='?' (Size = 4000), @p46='?' (Size = 4000), @p47='?' (Size = 4000), @p48='?' (DbType = Guid), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000), @p51='?' (Size = 4000), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (Size = 4000), @p55='?' (Size = 4000), @p56='?' (DbType = Guid), @p57='?' (DbType = DateTime2), @p58='?' (Size = 4000), @p59='?' (Size = 4000), @p60='?' (DbType = DateTime2), @p61='?' (Size = 4000), @p62='?' (Size = 4000), @p63='?' (Size = 4000), @p64='?' (DbType = Guid), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (Size = 4000), @p68='?' (DbType = DateTime2), @p69='?' (Size = 4000), @p70='?' (Size = 4000), @p71='?' (Size = 4000), @p72='?' (DbType = Guid), @p73='?' (DbType = DateTime2), @p74='?' (Size = 4000), @p75='?' (Size = 4000), @p76='?' (DbType = DateTime2), @p77='?' (Size = 4000), @p78='?' (Size = 4000), @p79='?' (Size = 4000), @p80='?' (DbType = Guid), @p81='?' (DbType = DateTime2), @p82='?' (Size = 4000), @p83='?' (Size = 4000), @p84='?' (DbType = DateTime2), @p85='?' (Size = 4000), @p86='?' (Size = 4000), @p87='?' (Size = 4000), @p88='?' (DbType = Guid), @p89='?' (DbType = DateTime2), @p90='?' (Size = 4000), @p91='?' (Size = 4000), @p92='?' (DbType = DateTime2), @p93='?' (Size = 4000), @p94='?' (Size = 4000), @p95='?' (Size = 4000), @p96='?' (DbType = Guid), @p97='?' (DbType = DateTime2), @p98='?' (Size = 4000), @p99='?' (Size = 4000), @p100='?' (DbType = DateTime2), @p101='?' (Size = 4000), @p102='?' (Size = 4000), @p103='?' (Size = 4000), @p104='?' (DbType = Guid), @p105='?' (DbType = DateTime2), @p106='?' (Size = 4000), @p107='?' (Size = 4000), @p108='?' (DbType = DateTime2), @p109='?' (Size = 4000), @p110='?' (Size = 4000), @p111='?' (Size = 4000), @p112='?' (DbType = Guid), @p113='?' (DbType = DateTime2), @p114='?' (Size = 4000), @p115='?' (Size = 4000), @p116='?' (DbType = DateTime2), @p117='?' (Size = 4000), @p118='?' (Size = 4000), @p119='?' (Size = 4000), @p120='?' (DbType = Guid), @p121='?' (DbType = DateTime2), @p122='?' (Size = 4000), @p123='?' (Size = 4000), @p124='?' (DbType = DateTime2), @p125='?' (Size = 4000), @p126='?' (Size = 4000), @p127='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastLoginAt], [LastName], [Password], [Username])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7),
+(@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15),
+(@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23),
+(@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31),
+(@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39),
+(@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47),
+(@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55),
+(@p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63),
+(@p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71),
+(@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79),
+(@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87),
+(@p88, @p89, @p90, @p91, @p92, @p93, @p94, @p95),
+(@p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103),
+(@p104, @p105, @p106, @p107, @p108, @p109, @p110, @p111),
+(@p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119),
+(@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127);
+2025-10-29 16:40:29.292 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 16:40:29.310 +00:00 [INF] Creating key {a36bc170-0845-41f3-85d4-21b35ee720d5} with creation date 2025-10-29 16:40:29Z, activation date 2025-10-29 16:40:29Z, and expiration date 2026-01-27 16:40:29Z.
+2025-10-29 16:40:29.325 +00:00 [INF] Writing data to file 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys\key-a36bc170-0845-41f3-85d4-21b35ee720d5.xml'.
+2025-10-29 16:40:29.706 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 16:40:29.710 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 16:40:29.712 +00:00 [INF] Hosting environment: Development
+2025-10-29 16:40:29.714 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 16:40:35.886 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/todos - null null
+2025-10-29 16:40:36.461 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/todos - 404 0 null 585.6153ms
+2025-10-29 16:40:36.466 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/todos, Response status code: 404
+2025-10-29 16:40:36.469 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/todos - null null
+2025-10-29 16:40:36.472 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/todos - 404 0 null 2.8988ms
+2025-10-29 16:40:36.476 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/todos, Response status code: 404
+2025-10-29 16:40:52.579 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/ - null null
+2025-10-29 16:40:52.585 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/ - 404 0 null 5.435ms
+2025-10-29 16:40:52.589 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/, Response status code: 404
+2025-10-29 16:55:25.062 +00:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 16:55:25.147 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 16:55:25.286 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 16:55:25.290 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 16:55:25.291 +00:00 [INF] Hosting environment: Development
+2025-10-29 16:55:25.292 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 16:55:25.648 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/todos - null null
+2025-10-29 16:55:25.723 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/todos - 404 0 null 88.6498ms
+2025-10-29 16:55:25.729 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/todos, Response status code: 404
+2025-10-29 17:17:19.359 +00:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:17:19.442 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:17:19.571 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:17:19.575 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:17:19.576 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:17:19.577 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:17:20.025 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/todos - null null
+2025-10-29 17:17:20.109 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/todos - 404 0 null 95.0319ms
+2025-10-29 17:17:20.119 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/todos, Response status code: 404
+2025-10-29 17:17:22.993 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/ - null null
+2025-10-29 17:17:23.000 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/ - 404 0 null 7.3475ms
+2025-10-29 17:17:23.005 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/, Response status code: 404
+2025-10-29 17:18:57.872 +00:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:18:57.956 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:18:58.086 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:18:58.090 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:18:58.091 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:18:58.092 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:18:58.505 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/todos - null null
+2025-10-29 17:18:58.590 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/todos - 404 0 null 94.756ms
+2025-10-29 17:18:58.599 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/todos, Response status code: 404
+2025-10-29 17:19:04.779 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger - null null
+2025-10-29 17:19:04.784 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger - 404 0 null 6.019ms
+2025-10-29 17:19:04.788 +00:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5163/swagger, Response status code: 404
+2025-10-29 17:20:31.704 +00:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:20:31.804 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:20:31.936 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:20:31.941 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:20:31.942 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:20:31.943 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:20:32.299 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger - null null
+2025-10-29 17:20:32.338 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger - 301 0 null 51.9692ms
+2025-10-29 17:20:32.344 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/index.html - null null
+2025-10-29 17:20:32.441 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/index.html - 200 null text/html;charset=utf-8 97.58ms
+2025-10-29 17:20:32.453 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui.css - null null
+2025-10-29 17:20:32.461 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui-bundle.js - null null
+2025-10-29 17:20:32.462 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/index.js - null null
+2025-10-29 17:20:32.455 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/index.css - null null
+2025-10-29 17:20:32.473 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/index.js - 200 null application/javascript;charset=utf-8 10.6539ms
+2025-10-29 17:20:32.462 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui-standalone-preset.js - null null
+2025-10-29 17:20:32.707 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/index.css - 200 152 text/css 252.7365ms
+2025-10-29 17:20:32.707 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui.css - 200 23647 text/css 254.1034ms
+2025-10-29 17:20:32.723 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui-standalone-preset.js - 200 77352 text/javascript 260.6956ms
+2025-10-29 17:20:32.723 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/swagger-ui-bundle.js - 200 424767 text/javascript 262.0079ms
+2025-10-29 17:20:32.928 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - null null
+2025-10-29 17:20:32.969 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/favicon-32x32.png - null null
+2025-10-29 17:20:32.974 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/favicon-32x32.png - 200 628 image/png 4.509ms
+2025-10-29 17:20:33.062 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 133.9823ms
+2025-10-29 17:21:41.572 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/register - application/json 128
+2025-10-29 17:21:41.697 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:21:41.718 +00:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(UserManagementApi.DTO.RegisterDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:21:41.881 +00:00 [INF] Executed DbCommand (22ms) [Parameters=[@__dto_Username_0='?' (Size = 4000), @__dto_Email_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__dto_Username_0 OR [u].[Email] = @__dto_Email_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:21:42.365 +00:00 [INF] Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastLoginAt], [LastName], [Password], [Username])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-10-29 17:21:42.382 +00:00 [INF] User registered: fred
+2025-10-29 17:21:42.392 +00:00 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2025-10-29 17:21:42.398 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Register (UserManagementApi) in 671.6809ms
+2025-10-29 17:21:42.400 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:21:42.406 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/register - 200 null text/plain; charset=utf-8 833.4625ms
+2025-10-29 17:22:25.276 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 54
+2025-10-29 17:22:25.284 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:22:25.290 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:22:25.396 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:22:25.736 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:22:25.772 +00:00 [INF] User logged in: fred
+2025-10-29 17:22:25.775 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:22:25.788 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 494.7933ms
+2025-10-29 17:22:25.790 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:22:25.791 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 515.1188ms
+2025-10-29 17:22:55.340 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:22:55.349 +00:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-10-29 17:22:55.356 +00:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-10-29 17:22:55.358 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 401 0 null 19.7285ms
+2025-10-29 17:26:05.880 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/register - application/json 166
+2025-10-29 17:26:05.883 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:26:05.884 +00:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(UserManagementApi.DTO.RegisterDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:26:05.900 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__dto_Username_0='?' (Size = 4000), @__dto_Email_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__dto_Username_0 OR [u].[Email] = @__dto_Email_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:26:06.049 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastLoginAt], [LastName], [Password], [Username])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-10-29 17:26:06.052 +00:00 [INF] User registered: apitestuser
+2025-10-29 17:26:06.053 +00:00 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2025-10-29 17:26:06.054 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Register (UserManagementApi) in 168.1497ms
+2025-10-29 17:26:06.055 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:26:06.056 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/register - 200 null text/plain; charset=utf-8 176.0675ms
+2025-10-29 17:26:06.072 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 70
+2025-10-29 17:26:06.075 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:26:06.078 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:26:06.094 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:26:06.236 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:26:06.240 +00:00 [INF] User logged in: apitestuser
+2025-10-29 17:26:06.241 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:26:06.243 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 162.9589ms
+2025-10-29 17:26:06.244 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:26:06.246 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 173.8053ms
+2025-10-29 17:26:06.292 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:26:06.333 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:26:06.338 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:26:06.344 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 3.174ms
+2025-10-29 17:26:06.346 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:26:06.349 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method127(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:26:06.375 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 500 null text/plain; charset=utf-8 83.4561ms
+2025-10-29 17:26:06.835 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users/ - null null
+2025-10-29 17:26:06.839 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:26:06.840 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:26:06.842 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 0.4198ms
+2025-10-29 17:26:06.844 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:26:06.845 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method127(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:26:06.852 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users/ - 500 null text/plain; charset=utf-8 16.917ms
+2025-10-29 17:26:06.861 +00:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5163/users/ - application/json 109
+2025-10-29 17:26:06.863 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:26:06.864 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:26:06.865 +00:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5163/users/ - 405 0 null 4.4394ms
+2025-10-29 17:26:06.869 +00:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5163/users/ - null 0
+2025-10-29 17:26:06.871 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:26:06.872 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:26:06.873 +00:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5163/users/ - 405 0 null 4.1738ms
+2025-10-29 17:26:29.147 +00:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:26:29.241 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:26:29.373 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:26:29.379 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:26:29.382 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:26:29.385 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:26:29.775 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - null null
+2025-10-29 17:26:29.912 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 144.3622ms
+2025-10-29 17:27:25.435 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/register - application/json 166
+2025-10-29 17:27:25.530 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:27:25.549 +00:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(UserManagementApi.DTO.RegisterDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:27:25.697 +00:00 [INF] Executed DbCommand (17ms) [Parameters=[@__dto_Username_0='?' (Size = 4000), @__dto_Email_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__dto_Username_0 OR [u].[Email] = @__dto_Email_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:27:25.703 +00:00 [WRN] Registration failed for apitestuser
+2025-10-29 17:27:25.708 +00:00 [INF] Executing BadRequestObjectResult, writing value of type 'System.String'.
+2025-10-29 17:27:25.714 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Register (UserManagementApi) in 158.7542ms
+2025-10-29 17:27:25.715 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:27:25.721 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/register - 400 null text/plain; charset=utf-8 286.7873ms
+2025-10-29 17:27:25.726 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 70
+2025-10-29 17:27:25.729 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:27:25.734 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:27:25.865 +00:00 [INF] Executed DbCommand (12ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:27:26.311 +00:00 [INF] Executed DbCommand (7ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:27:26.346 +00:00 [INF] User logged in: apitestuser
+2025-10-29 17:27:26.350 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:27:26.368 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 629.3303ms
+2025-10-29 17:27:26.371 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:27:26.373 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 647.4107ms
+2025-10-29 17:27:26.377 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:27:26.416 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:27:26.421 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:27:26.426 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 2.7936ms
+2025-10-29 17:27:26.429 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:27:26.433 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method126(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:27:26.458 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 500 null text/plain; charset=utf-8 80.524ms
+2025-10-29 17:27:26.479 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users/ - null null
+2025-10-29 17:27:26.483 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:27:26.485 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:27:26.487 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 0.4221ms
+2025-10-29 17:27:26.488 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:27:26.489 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method126(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:27:26.500 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users/ - 500 null text/plain; charset=utf-8 21.7938ms
+2025-10-29 17:27:26.504 +00:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5163/users/ - application/json 109
+2025-10-29 17:27:26.507 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:27:26.508 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:27:26.509 +00:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5163/users/ - 405 0 null 5.0184ms
+2025-10-29 17:27:26.513 +00:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5163/users/ - null 0
+2025-10-29 17:27:26.515 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:27:26.516 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:27:26.517 +00:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5163/users/ - 405 0 null 3.923ms
+2025-10-29 17:29:04.923 +00:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:29:05.011 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:29:05.120 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:29:05.125 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:29:05.127 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:29:05.128 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:29:05.961 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - null null
+2025-10-29 17:29:06.108 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 156.7267ms
+2025-10-29 17:29:49.490 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/register - application/json 166
+2025-10-29 17:29:49.583 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:29:49.607 +00:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(UserManagementApi.DTO.RegisterDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:29:49.760 +00:00 [INF] Executed DbCommand (17ms) [Parameters=[@__dto_Username_0='?' (Size = 4000), @__dto_Email_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__dto_Username_0 OR [u].[Email] = @__dto_Email_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:29:49.765 +00:00 [WRN] Registration failed for apitestuser
+2025-10-29 17:29:49.772 +00:00 [INF] Executing BadRequestObjectResult, writing value of type 'System.String'.
+2025-10-29 17:29:49.777 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Register (UserManagementApi) in 164.4491ms
+2025-10-29 17:29:49.780 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:29:49.785 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/register - 400 null text/plain; charset=utf-8 295.8721ms
+2025-10-29 17:29:49.789 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 70
+2025-10-29 17:29:49.792 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:29:49.796 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:29:49.916 +00:00 [INF] Executed DbCommand (13ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:29:50.396 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:29:50.437 +00:00 [INF] User logged in: apitestuser
+2025-10-29 17:29:50.440 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:29:50.460 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 661.2247ms
+2025-10-29 17:29:50.463 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:29:50.465 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 676.2944ms
+2025-10-29 17:29:50.470 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:29:50.515 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:29:50.520 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:29:50.526 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 3.1689ms
+2025-10-29 17:29:50.528 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:29:50.531 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method126(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:29:50.555 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 500 null text/plain; charset=utf-8 85.7647ms
+2025-10-29 17:29:50.576 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users/ - null null
+2025-10-29 17:29:50.584 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:29:50.585 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:29:50.588 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 0.4221ms
+2025-10-29 17:29:50.589 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:29:50.590 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method126(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:29:50.599 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users/ - 500 null text/plain; charset=utf-8 22.699ms
+2025-10-29 17:29:50.604 +00:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5163/users/ - application/json 109
+2025-10-29 17:29:50.606 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:29:50.607 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:29:50.608 +00:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5163/users/ - 405 0 null 3.9459ms
+2025-10-29 17:29:50.615 +00:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5163/users/ - null 0
+2025-10-29 17:29:50.619 +00:00 [INF] Executing endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:29:50.619 +00:00 [INF] Executed endpoint '405 HTTP Method Not Supported'
+2025-10-29 17:29:50.620 +00:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5163/users/ - 405 0 null 5.8546ms
+2025-10-29 17:38:21.423 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:38:21.432 +00:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-10-29 17:38:21.437 +00:00 [INF] AuthenticationScheme: Bearer was challenged.
+2025-10-29 17:38:21.439 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 401 0 null 15.8807ms
+2025-10-29 17:40:14.554 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 54
+2025-10-29 17:40:14.558 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:40:14.562 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:40:14.582 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:40:14.882 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:40:14.885 +00:00 [INF] User logged in: fred
+2025-10-29 17:40:54.807 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:40:54.808 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:40:54.814 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 40250.7815ms
+2025-10-29 17:40:54.816 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:40:54.817 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:40:54.818 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:40:54.819 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 40266.5992ms
+2025-10-29 17:40:54.822 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 0.5769ms
+2025-10-29 17:40:54.826 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:40:54.828 +00:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'UserManagementApi.Services.UserService' while attempting to activate 'UserManagementApi.Controllers.UsersController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method126(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-10-29 17:40:54.837 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 500 null text/plain; charset=utf-8 29.6551ms
+2025-10-29 17:42:20.367 +00:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:42:20.454 +00:00 [INF] User profile is available. Using 'C:\Users\Owner\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-29 17:42:20.570 +00:00 [INF] Now listening on: http://localhost:5163
+2025-10-29 17:42:20.575 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-29 17:42:20.577 +00:00 [INF] Hosting environment: Development
+2025-10-29 17:42:20.577 +00:00 [INF] Content root path: C:\Git\OakTires\code\UserManagementApi
+2025-10-29 17:42:21.398 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - null null
+2025-10-29 17:42:21.530 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 140.4538ms
+2025-10-29 17:42:32.187 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:42:32.326 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:42:32.343 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:42:34.733 +00:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[Username], [u].[Email], [u].[FirstName], [u].[LastName], [u].[CreatedAt], [u].[LastLoginAt]
+FROM [Users] AS [u]
+2025-10-29 17:42:38.857 +00:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagementApi.DTO.UserDto, UserManagementApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-29 17:42:38.935 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 6586.4154ms
+2025-10-29 17:42:38.941 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:42:38.947 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 200 null application/json; charset=utf-8 6760.3491ms
+2025-10-29 17:42:53.373 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/register - application/json 166
+2025-10-29 17:42:53.377 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:42:53.385 +00:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(UserManagementApi.DTO.RegisterDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:42:53.524 +00:00 [INF] Executed DbCommand (17ms) [Parameters=[@__dto_Username_0='?' (Size = 4000), @__dto_Email_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__dto_Username_0 OR [u].[Email] = @__dto_Email_1) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-10-29 17:42:53.528 +00:00 [WRN] Registration failed for apitestuser
+2025-10-29 17:42:53.530 +00:00 [INF] Executing BadRequestObjectResult, writing value of type 'System.String'.
+2025-10-29 17:42:53.531 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Register (UserManagementApi) in 142.211ms
+2025-10-29 17:42:53.532 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Register (UserManagementApi)'
+2025-10-29 17:42:53.533 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/register - 400 null text/plain; charset=utf-8 160.7743ms
+2025-10-29 17:42:53.537 +00:00 [INF] Request starting HTTP/1.1 POST http://localhost:5163/auth/login - application/json 70
+2025-10-29 17:42:53.541 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:42:53.545 +00:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(UserManagementApi.DTO.LoginDto) on controller UserManagementApi.Controllers.AuthController (UserManagementApi).
+2025-10-29 17:42:53.596 +00:00 [INF] Executed DbCommand (7ms) [Parameters=[@__dto_Username_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__dto_Username_0
+2025-10-29 17:42:54.019 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [LastLoginAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2025-10-29 17:42:54.042 +00:00 [INF] User logged in: apitestuser
+2025-10-29 17:42:57.501 +00:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-10-29 17:42:57.514 +00:00 [INF] Executed action UserManagementApi.Controllers.AuthController.Login (UserManagementApi) in 3963.787ms
+2025-10-29 17:42:57.516 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.AuthController.Login (UserManagementApi)'
+2025-10-29 17:42:57.517 +00:00 [INF] Request finished HTTP/1.1 POST http://localhost:5163/auth/login - 200 null application/json; charset=utf-8 3979.9578ms
+2025-10-29 17:42:57.522 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users - null null
+2025-10-29 17:42:57.526 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:42:57.529 +00:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:43:01.714 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[Username], [u].[Email], [u].[FirstName], [u].[LastName], [u].[CreatedAt], [u].[LastLoginAt]
+FROM [Users] AS [u]
+2025-10-29 17:43:01.720 +00:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagementApi.DTO.UserDto, UserManagementApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-29 17:43:01.722 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi) in 4191.1124ms
+2025-10-29 17:43:01.723 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetAllUsers (UserManagementApi)'
+2025-10-29 17:43:01.724 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users - 200 null application/json; charset=utf-8 4202.3179ms
+2025-10-29 17:43:01.741 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - null null
+2025-10-29 17:43:01.746 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.GetUserById (UserManagementApi)'
+2025-10-29 17:43:01.753 +00:00 [INF] Route matched with {action = "GetUserById", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetUserById(System.Guid) on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:43:01.810 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2025-10-29 17:43:01.815 +00:00 [INF] Executing OkObjectResult, writing value of type 'UserManagementApi.DTO.UserDto'.
+2025-10-29 17:43:01.816 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.GetUserById (UserManagementApi) in 60.6134ms
+2025-10-29 17:43:01.817 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.GetUserById (UserManagementApi)'
+2025-10-29 17:43:01.819 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - 200 null application/json; charset=utf-8 78.0682ms
+2025-10-29 17:43:01.823 +00:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - application/json 109
+2025-10-29 17:43:01.825 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.UpdateUser (UserManagementApi)'
+2025-10-29 17:43:01.829 +00:00 [INF] Route matched with {action = "UpdateUser", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateUser(System.Guid, UserManagementApi.DTO.UpdateUserDto) on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:43:01.837 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2025-10-29 17:43:01.845 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [Email] = @p0, [FirstName] = @p1, [LastName] = @p2
+OUTPUT 1
+WHERE [Id] = @p3;
+2025-10-29 17:43:01.848 +00:00 [INF] User updated: "41f1e65e-76bb-400d-be60-01098303b3e0"
+2025-10-29 17:43:01.851 +00:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-10-29 17:43:01.852 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.UpdateUser (UserManagementApi) in 19.7961ms
+2025-10-29 17:43:01.854 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.UpdateUser (UserManagementApi)'
+2025-10-29 17:43:01.855 +00:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - 204 null null 32.7353ms
+2025-10-29 17:43:01.866 +00:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - null 0
+2025-10-29 17:43:01.868 +00:00 [INF] Executing endpoint 'UserManagementApi.Controllers.UsersController.DeleteUser (UserManagementApi)'
+2025-10-29 17:43:01.873 +00:00 [INF] Route matched with {action = "DeleteUser", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteUser(System.Guid) on controller UserManagementApi.Controllers.UsersController (UserManagementApi).
+2025-10-29 17:43:01.880 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastLoginAt], [u].[LastName], [u].[Password], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2025-10-29 17:43:01.903 +00:00 [INF] Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+DELETE FROM [Users]
+OUTPUT 1
+WHERE [Id] = @p0;
+2025-10-29 17:43:01.909 +00:00 [INF] User deleted: "41f1e65e-76bb-400d-be60-01098303b3e0"
+2025-10-29 17:43:01.910 +00:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-10-29 17:43:01.911 +00:00 [INF] Executed action UserManagementApi.Controllers.UsersController.DeleteUser (UserManagementApi) in 35.3772ms
+2025-10-29 17:43:01.912 +00:00 [INF] Executed endpoint 'UserManagementApi.Controllers.UsersController.DeleteUser (UserManagementApi)'
+2025-10-29 17:43:01.913 +00:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5163/users/41f1e65e-76bb-400d-be60-01098303b3e0 - 204 null null 47.3891ms
